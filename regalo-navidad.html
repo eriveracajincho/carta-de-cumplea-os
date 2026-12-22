@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2240">
+  <title>Un regalo de Navidad para Sharon</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Lora&display=swap">
+  <style>*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 14px 150px;font-family:Lora,Georgia,serif;text-align:center;color:#fdf6e8;background:linear-gradient(#081631,#14365a 60%,#2b5f7c) fixed}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:620px;margin:auto}
+h1{font-family:'Berkshire Swash',Georgia,cursive;font-weight:400;font-size:clamp(2.4rem,9vw,4rem);line-height:1.15;margin:0;color:#ffe4a3;text-shadow:0 0 24px #ffc85a66}
+.intro{margin:12px 0 0}
+.lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #0b3b2a;z-index:2}
+.lights i{width:11px;height:17px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:blink 2.4s infinite alternate}
+.stage{height:270px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px}
+.envelope{position:relative;width:min(75vw,290px);height:175px;padding:0;border:0;background:none;cursor:pointer;perspective:900px;filter:drop-shadow(0 14px 16px #0007)}
+.envelope:focus-visible{outline:3px solid #ffe4a3;outline-offset:8px}
+.envelope span{position:absolute}
+.back,.front,.flap{inset:0;border-radius:9px}
+.back{background:#7d1224}
+.peek{left:8%;right:8%;bottom:10px;height:145px;z-index:2;padding-top:22px;background:#fffaf0;color:#8c1c2f;border-radius:5px;transition:transform 1s .3s}
+.front{z-index:3;background:linear-gradient(145deg,#c62d42,#9c1b30);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.flap{z-index:4;background:linear-gradient(#e0475a,#b4233a);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s,z-index 0s .4s}
+.seal{z-index:5;left:calc(50% - 23px);top:61px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c8942f);color:#6d1020;font-size:1.5rem;transition:opacity .3s}
+.open .peek{transform:translateY(-90px)}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0}
+.letter{margin-top:10px;padding:clamp(22px,6vw,46px);background:#fffaf0;color:#3f3236;border:3px double #b4233a;border-radius:12px;box-shadow:0 0 40px #ffd47a55;line-height:1.8;animation:appear .9s both}
+.letter[hidden]{display:none}
+h2{font-family:'Berkshire Swash',Georgia,cursive;font-weight:400;color:#9c1b30;margin:0 0 18px;font-size:clamp(1.5rem,6vw,2rem);line-height:1.3}
+.signature{color:#165b3f;margin-bottom:0;font-size:1.1rem}
+@keyframes blink{to{opacity:.35}}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <main>
+    <h1>Para ti, Sharon</h1>
+    <p class="intro">Tu regalo llegó antes. Toca el sobre para abrirlo.</p>
+    <div class="stage" id="stage">
+      <button class="envelope" id="envelope" type="button" aria-label="Abrir la carta">
+        <span class="back"></span>
+        <span class="peek">Para Sharon 🎄</span>
+        <span class="front"></span>
+        <span class="flap"></span>
+        <span class="seal">❄</span>
+      </button>
+    </div>
+    <section class="letter" id="letter" aria-live="polite" hidden>
+      <h2>Feliz cumpleaños, Sharon 🤗✨🎉🎉</h2>
+      <p>Desde que empezamos a hablar por primera vez fue bonito. No sé explicarlo muy bien; simplemente se sintió así, y todavía sonrío cuando me acuerdo 😅.</p>
+      <p>No esperaba que alguien pudiera alegrarme el día con tan poco 😁. A veces basta un mensaje tuyo para que todo se sienta un poco más ligero 😅.</p>
+      <p>Me gusta cómo eres, sin que tengas que esforzarte. Y quiero que sepas, hoy que es tu día, que tu forma de estar ha significado algo para mí 🤗.</p>
+      <p>Deseo que este año te trate con cariño. Que te rías mucho, que se te cumpla eso que todavía no le cuentas a nadie y que, en los días difíciles, no se te olvide cuánto vales 😊.</p>
+      <p>No te escribo para pedirte nada. Solo quería que lo supieras: me alegra muchísimo haberte encontrado 🤗.</p>
+      <p>Feliz cumpleaños, y que también tengas una Navidad muy bonita y un feliz año nuevo 🤗 </p>
+      <p class="signature">Con todo mi cariño 💟🎉,<br>Erick 🥰❤💖</p>
+    </section>
+  </main>
+  <script>(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const colors = ['#ff5166', '#ffd166', '#4fe3a1', '#6cc6ff'];
+  const lights = document.getElementById('lights');
+  for (let i = 0; i < 16; i++) {
+    const bulb = document.createElement('i');
+    bulb.style.setProperty('--c', colors[i % 4]);
+    bulb.style.animationDelay = `${(i % 4) * 0.45}s`;
+    lights.appendChild(bulb);
+  }
+
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  const flakes = Array.from({ length: 110 }, () => ({
+    x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5
+  }));
+  let w, h;
+
+  function resize() {
+    w = canvas.width = innerWidth;
+    h = canvas.height = innerHeight;
+    draw();
+  }
+
+  function tree(x, base, size) {
+    ctx.fillStyle = '#0c3b2e';
+    for (let k = 0; k < 3; k++) {
+      const top = base - size + k * size * 0.22;
+      const half = size * (0.2 + k * 0.07);
+      ctx.beginPath();
+      ctx.moveTo(x, top);
+      ctx.lineTo(x + half, top + size * 0.45);
+      ctx.lineTo(x - half, top + size * 0.45);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#ffd166';
+    ctx.fillText('★', x, base - size);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.textAlign = 'center';
+    ctx.font = '18px serif';
+    [[0.06, 150], [0.17, 100], [0.83, 115], [0.94, 165]]
+      .forEach(([x, s]) => tree(x * w, h - 35, s));
+    ctx.fillStyle = '#e8f2fb';
+    ctx.beginPath();
+    ctx.ellipse(w * 0.25, h + 30, w * 0.55, 80, 0, 0, Math.PI * 2);
+    ctx.ellipse(w * 0.8, h + 40, w * 0.55, 85, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffffcc';
+    for (const f of flakes) {
+      ctx.beginPath();
+      ctx.arc(f.x * w, f.y * h, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function snow() {
+    for (const f of flakes) {
+      f.y = (f.y + f.r * 0.0004) % 1;
+      f.x = (f.x + Math.sin(f.y * 20 + f.r) * 0.0003 + 1) % 1;
+    }
+    draw();
+    requestAnimationFrame(snow);
+  }
+
+  addEventListener('resize', resize);
+  resize();
+  if (!still) snow();
+
+  const stage = document.getElementById('stage');
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+  let timer;
+
+  envelope.addEventListener('click', () => {
+    clearTimeout(timer);
+    const open = stage.classList.toggle('open');
+    envelope.setAttribute('aria-label', open ? 'Cerrar la carta' : 'Abrir la carta');
+    if (!open) { letter.hidden = true; return; }
+    timer = setTimeout(() => {
+      letter.hidden = false;
+      letter.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    }, still ? 0 : 1200);
+  });
+})();
+</script>
+</body>
+</html>

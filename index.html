@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2240">
+  <title>Un regalo de Navidad para Sharon</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Lora&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <main>
+    <h1>Para ti, Sharon</h1>
+    <p class="intro">Feliz cumpleaños Sharon. Toca el sobre para abrirlo.</p>
+    <div class="stage" id="stage">
+      <button class="envelope" id="envelope" type="button" aria-label="Abrir la carta">
+        <span class="back"></span>
+        <span class="peek">Para Sharon 🎄</span>
+        <span class="front"></span>
+        <span class="flap"></span>
+        <span class="seal">❄</span>
+      </button>
+    </div>
+    <section class="letter" id="letter" aria-live="polite" hidden>
+      <h2>Feliz cumpleaños, Sharon</h2>
+      <p>Desde que empezamos a hablar por primera vez fue bonito. No sé explicarlo muy bien; simplemente se sintió así, y todavía sonrío cuando me acuerdo.</p>
+      <p>No esperaba que alguien pudiera alegrarme el día con tan poco. A veces basta un mensaje tuyo para que todo se sienta un poco más ligero.</p>
+      <p>Me gusta cómo eres, sin que tengas que esforzarte. Y quiero que sepas, hoy que es tu día, que tu forma de estar ha significado algo para mí.</p>
+      <p>Deseo que este año te trate con cariño. Que te rías mucho, que se te cumpla eso que todavía no le cuentas a nadie y que, en los días difíciles, no se te olvide cuánto vales.</p>
+      <p>No te escribo para pedirte nada. Solo quería que lo supieras: me alegra muchísimo haberte encontrado.</p>
+      <p>Feliz cumpleaños, y que también tengas una Navidad muy bonita.</p>
+      <p class="signature">Con todo mi cariño,<br>Erick ♡</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 14px 150px;font-family:Lora,Georgia,serif;text-align:center;color:#fdf6e8;background:linear-gradient(#081631,#14365a 60%,#2b5f7c) fixed}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:620px;margin:auto}
+h1{font-family:'Berkshire Swash',Georgia,cursive;font-weight:400;font-size:clamp(2.4rem,9vw,4rem);line-height:1.15;margin:0;color:#ffe4a3;text-shadow:0 0 24px #ffc85a66}
+.intro{margin:12px 0 0}
+.lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #0b3b2a;z-index:2}
+.lights i{width:11px;height:17px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:blink 2.4s infinite alternate}
+.stage{height:270px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px}
+.envelope{position:relative;width:min(75vw,290px);height:175px;padding:0;border:0;background:none;cursor:pointer;perspective:900px;filter:drop-shadow(0 14px 16px #0007)}
+.envelope:focus-visible{outline:3px solid #ffe4a3;outline-offset:8px}
+.envelope span{position:absolute}
+.back,.front,.flap{inset:0;border-radius:9px}
+.back{background:#7d1224}
+.peek{left:8%;right:8%;bottom:10px;height:145px;z-index:2;padding-top:22px;background:#fffaf0;color:#8c1c2f;border-radius:5px;transition:transform 1s .3s}
+.front{z-index:3;background:linear-gradient(145deg,#c62d42,#9c1b30);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.flap{z-index:4;background:linear-gradient(#e0475a,#b4233a);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s,z-index 0s .4s}
+.seal{z-index:5;left:calc(50% - 23px);top:61px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c8942f);color:#6d1020;font-size:1.5rem;transition:opacity .3s}
+.open .peek{transform:translateY(-90px)}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0}
+.letter{margin-top:10px;padding:clamp(22px,6vw,46px);background:#fffaf0;color:#3f3236;border:3px double #b4233a;border-radius:12px;box-shadow:0 0 40px #ffd47a55;line-height:1.8;animation:appear .9s both}
+.letter[hidden]{display:none}
+h2{font-family:'Berkshire Swash',Georgia,cursive;font-weight:400;color:#9c1b30;margin:0 0 18px;font-size:clamp(1.5rem,6vw,2rem);line-height:1.3}
+.signature{color:#165b3f;margin-bottom:0;font-size:1.1rem}
+@keyframes blink{to{opacity:.35}}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
