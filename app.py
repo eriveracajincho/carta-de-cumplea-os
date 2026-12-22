@@ -9,7 +9,6 @@ BASE_DIR = Path(__file__).resolve().parent
 
 st.set_page_config(
     page_title="Un regalo de Navidad para Sharon",
-   
     page_icon="🎉",
     layout="centered",
     initial_sidebar_state="collapsed",
